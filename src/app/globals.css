@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary - Deep Navy */
+  --color-primary-50: #eef2f7;
+  --color-primary-100: #d6e2ee;
+  --color-primary-200: #adc5dd;
+  --color-primary-300: #7fa3c7;
+  --color-primary-400: #4f7aa8;
+  --color-primary-500: #305a86;
+  --color-primary-600: #22456b;
+  --color-primary-700: #1a3554;
+  --color-primary-800: #13253d;
+  --color-primary-900: #0b1626;
+  --color-primary-950: #070f1c;
+  --color-primary: var(--color-primary-800);
+
+  /* Accent - Gold */
+  --color-accent-50: #fdf8ec;
+  --color-accent-100: #faedc7;
+  --color-accent-200: #f3d78a;
+  --color-accent-300: #eabd52;
+  --color-accent-400: #dea52e;
+  --color-accent-500: #c28a1e;
+  --color-accent-600: #9c6d17;
+  --color-accent-700: #785315;
+  --color-accent-800: #5c4116;
+  --color-accent-900: #4a3517;
+  --color-accent: var(--color-accent-500);
+
+  /* Neutral backgrounds */
+  --color-cream: #faf7ef;
+  --color-cream-100: #f3ede0;
+  --color-cream-200: #e9e0cd;
+
+  /* Semantic status colors */
+  --color-success: var(--color-green-600);
+  --color-warning: var(--color-amber-500);
+  --color-error: var(--color-red-600);
+
+  /* Premium layered shadows */
+  --shadow-soft: 0 1px 2px rgba(11, 22, 38, 0.04), 0 10px 30px -14px rgba(11, 22, 38, 0.14);
+  --shadow-lift: 0 2px 6px rgba(11, 22, 38, 0.06), 0 26px 50px -20px rgba(11, 22, 38, 0.22);
+  --shadow-gold: 0 10px 40px -12px rgba(194, 138, 30, 0.35);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-slate-700 antialiased;
+    /* Faint warm vignette so the cream never reads as flat white */
+    background-image: radial-gradient(120% 80% at 50% -10%, #fffdf8 0%, transparent 55%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-primary-900 font-semibold;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    @apply text-4xl leading-[1.08] md:text-5xl;
+  }
+
+  h2 {
+    @apply text-3xl leading-[1.12] md:text-[2.6rem];
+  }
+
+  h3 {
+    @apply text-2xl md:text-[1.75rem];
+  }
+
+  h4 {
+    @apply text-xl md:text-2xl;
+  }
+
+  /* Editorial emphasis: italic serif inside display headings.
+     accent-600 keeps sufficient contrast on both light and dark backgrounds. */
+  h1 em,
+  h2 em,
+  h3 em {
+    @apply text-accent-600 not-italic;
+    font-style: italic;
+  }
+
+  a {
+    @apply transition-colors;
+  }
+
+  ::selection {
+    background: var(--color-accent-200);
+    color: var(--color-primary-900);
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility section {
+  @apply py-20 md:py-28;
+}
+
+@utility section-alt {
+  @apply bg-cream-100;
+}
+
+/* Signature eyebrow: a short gold hairline followed by wide-tracked label */
+@utility eyebrow {
+  @apply text-accent-700 inline-flex items-center gap-3 text-xs font-semibold tracking-[0.18em] uppercase;
+}
+
+@utility eyebrow-line {
+  @apply bg-accent-500 inline-block h-px w-8;
+}
+
+/* Hairline divider */
+@utility rule-gold {
+  @apply from-accent-500/60 h-px w-full bg-gradient-to-r to-transparent;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply btn bg-primary-800 text-cream shadow-soft hover:bg-primary-700 hover:shadow-lift focus-visible:outline-primary-800 hover:-translate-y-0.5;
+}
+
+@utility btn-accent {
+  @apply btn bg-accent-500 text-primary-900 shadow-soft hover:bg-accent-400 hover:shadow-gold focus-visible:outline-accent-600 hover:-translate-y-0.5;
+}
+
+@utility btn-outline {
+  @apply btn border-primary-200 text-primary-800 hover:border-primary-800 hover:bg-primary-50 focus-visible:outline-primary-800 border;
+}
+
+/* Premium card: soft border, layered shadow, gentle lift + gold hairline on hover */
+@utility card {
+  @apply border-primary-100/70 shadow-soft hover:border-accent-200 hover:shadow-lift relative rounded-2xl border bg-white p-6 transition-all duration-300 hover:-translate-y-1;
+}
+
+@utility badge {
+  @apply bg-accent-50 text-accent-700 ring-accent-500/15 inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ring-1;
+}
+
+/* Faint grain overlay for depth on dark surfaces */
+@utility texture-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Scroll-reveal motion (see Reveal.tsx). Content stays in the DOM for SEO;
+   only opacity/transform animate. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
